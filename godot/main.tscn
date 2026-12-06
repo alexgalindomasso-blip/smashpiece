@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bt1quhel6826o"]
+
+[ext_resource type="Script" uid="uid://ccer4amhk4qd3" path="res://scripts/main.gd" id="1"]
+
+[node name="GrandLineClash" type="Node2D" unique_id=1492675429]
+script = ExtResource("1")

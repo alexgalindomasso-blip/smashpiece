@@ -1,0 +1,78 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Smashpiece: PHP Server",
+      "type": "php",
+      "request": "launch",
+      "program": "${workspaceFolder}/server/server.php",
+      "cwd": "${workspaceFolder}",
+      "port": 0,
+      "runtimeArgs": [
+        "-dxdebug.start_with_request=yes"
+      ],
+      "env": {
+        "PORT": "8080",
+        "XDEBUG_MODE": "debug,develop",
+        "XDEBUG_CONFIG": "client_port=${port}"
+      }
+    },
+    {
+      "name": "Smashpiece: Server (no debug)",
+      "type": "php",
+      "request": "launch",
+      "program": "${workspaceFolder}/server/server.php",
+      "cwd": "${workspaceFolder}",
+      "port": 0,
+      "runtimeArgs": [
+        "-dxdebug.mode=off"
+      ],
+      "env": {
+        "PORT": "8080",
+        "XDEBUG_MODE": "off"
+      },
+      "noDebug": true
+    },
+    {
+      "name": "Smashpiece: Web launcher",
+      "type": "php",
+      "request": "launch",
+      "program": "${workspaceFolder}/server/server.php",
+      "cwd": "${workspaceFolder}",
+      "port": 0,
+      "preLaunchTask": "Smashpiece: Ensure web build",
+      "runtimeArgs": [
+        "-dxdebug.mode=off"
+      ],
+      "env": {
+        "PORT": "8080",
+        "XDEBUG_MODE": "off"
+      },
+      "noDebug": true
+    },
+    {
+      "name": "Smashpiece: Server + Godot Practice",
+      "type": "php",
+      "request": "launch",
+      "program": "${workspaceFolder}/server/server.php",
+      "cwd": "${workspaceFolder}",
+      "port": 0,
+      "preLaunchTask": "Smashpiece: Godot Practice (bg)",
+      "runtimeArgs": [
+        "-dxdebug.mode=off"
+      ],
+      "env": {
+        "PORT": "8080",
+        "XDEBUG_MODE": "off"
+      },
+      "noDebug": true
+    },
+    {
+      "name": "Smashpiece: Godot Editor",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "godot --path ${workspaceFolder}/godot --editor",
+      "cwd": "${workspaceFolder}"
+    }
+  ]
+}

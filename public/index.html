@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grand Line Clash — La próxima leyenda eres tú</title>
+  <meta name="description" content="Un platform fighter fan-made de One Piece. Elige a Luffy o Zoro, entrena y reta a tus amigos en una arena pixel art. Godot y PHP.">
+  <meta property="og:title" content="Grand Line Clash">
+  <meta property="og:description" content="Dos piratas. Un escenario. Tu próxima gran batalla. Prototipo en Godot y PHP.">
+  <meta name="theme-color" content="#101c23">
+  <link rel="icon" href="/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="Grand Line Clash, inicio">
+      <img src="/mark.svg" width="43" height="43" alt="">
+      <span><b>GRAND LINE</b><strong>CLASH<span class="brand-star">✦</span></strong></span>
+    </a>
+    <nav aria-label="Principal">
+      <button class="nav-link active" data-action="home">Jugar <span>01</span></button>
+      <button class="nav-link" data-dialog="controls">Cómo jugar <span>02</span></button>
+      <button class="nav-link" data-dialog="project">El proyecto <span>03</span></button>
+    </nav>
+    <div class="header-right"><span class="version"><i></i> PROTOTIPO v0.1</span><button class="icon-button" id="sound" title="Desactivar sonido" aria-label="Desactivar sonido" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5ZM15 8c2 2 2 6 0 8m3-11c4 4 4 10 0 14"/></svg></button></div>
+  </header>
+
+  <main>
+    <section class="page-heading">
+      <div><p class="eyebrow"><span></span> EL GRAND LINE NO ESPERA A NADIE</p><h1>FORJA TU <em>LEYENDA.</em></h1><p>Elige a tu pirata. Salta a la cubierta. Haz que tu rival vuele.</p></div>
+      <div class="heading-stamp"><span class="stamp-cross">╳</span><div>UN PLATFORM FIGHTER<br><b>CON ALMA DE PIRATA.</b></div></div>
+    </section>
+
+    <div class="battle-layout">
+      <aside class="setup-panel">
+        <div class="panel-heading"><span class="eyebrow">ANTES DE ZARPAR</span><span class="tiny-cross">+</span></div>
+        <h2>Prepara el combate<span>.</span></h2>
+        <label class="section-label">01 <span>MODO DE JUEGO</span></label>
+        <div class="mode-switch" role="group" aria-label="Modo de juego"><button class="selected" data-mode="practice">Entrenamiento</button><button data-mode="online">Online <i></i></button></div>
+        <p class="mode-description" id="mode-description">Practica tus movimientos contra la CPU.</p>
+        <div id="online-options" hidden>
+          <label class="field-label" for="room-input">¿Tienes un código de sala?</label>
+          <div class="room-field"><input id="room-input" maxlength="5" placeholder="ABCDE" autocomplete="off" spellcheck="false" aria-label="Código de sala"><button id="join-room" aria-label="Unirse a la sala">↗</button></div>
+          <button class="text-button" id="quick-match">Buscar rival automáticamente →</button>
+        </div>
+        <label class="section-label fighter-label">02 <span>TU LUCHADOR</span></label>
+        <div class="selected-fighter">
+          <div class="fighter-portrait"><img id="selected-portrait" src="/luffy.svg" alt="Sprite original de Luffy"><span class="portrait-number">01</span></div>
+          <div class="fighter-description"><span id="selected-class">CAPITÁN · CUERPO A CUERPO</span><h3 id="selected-name">Monkey D.<br>Luffy</h3><span class="fighter-tag" id="selected-fruit">Gomu Gomu no Mi</span></div>
+        </div>
+        <p class="choose-hint">Cambia de personaje en la tripulación <span>↓</span></p>
+        <label class="section-label rules-label">03 <span>REGLAS DE LA PARTIDA</span></label>
+        <div class="rules"><div><b>3</b><span>VIDAS</span></div><div><b>3:00</b><span>MINUTOS</span></div><div><b>1 <small>VS</small> 1</b><span>COMBATE</span></div></div>
+        <button id="play" class="primary-button"><span>ENTRAR EN COMBATE</span><span>↗</span></button>
+        <button id="back-menu" class="secondary-button" hidden>← Volver al menú</button>
+        <p class="setup-foot" id="setup-foot"><span class="small-square"></span> SIN REGISTRO. DIRECTO A LA ACCIÓN.</p>
+      </aside>
+
+      <section class="arena-panel" aria-label="Arena de combate">
+        <div class="arena-toolbar"><div class="stage-name"><span class="live-square"></span><b>CUBIERTA DEL SUNNY</b><span class="stage-divider">/</span><span>EAST BLUE</span></div><div class="arena-tools"><span id="match-status" class="status-chip">VISTA PREVIA</span><button class="icon-button" id="fullscreen" aria-label="Pantalla completa" title="Pantalla completa"><svg viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg></button></div></div>
+        <div class="game-viewport" id="game-viewport">
+          <iframe id="game" src="/game/index.html?mode=preview" title="Grand Line Clash — juego en Godot" allow="autoplay; fullscreen" allowfullscreen></iframe>
+          <div class="game-loading" id="game-loading"><div class="loading-compass">✦</div><b>IZANDO LAS VELAS</b><span>Iniciando Godot 4…</span><div class="loading-track"><i></i></div></div>
+          <div class="arena-caption" id="arena-caption"><span class="caption-line"></span> EL MAR ES DE QUIEN SE ATREVE <span class="caption-line"></span></div>
+          <div class="game-toast" id="game-toast" role="status" hidden></div>
+        </div>
+        <div class="fighter-hud">
+          <div class="hud-player"><div class="hud-avatar red"><img id="p1-avatar" src="/luffy.svg" alt=""></div><div><span class="player-slot" id="p1-slot">JUGADOR 1</span><h3 id="p1-name">MONKEY D. LUFFY</h3><div class="stocks" id="p1-stocks"><i></i><i></i><i></i><span>3 VIDAS</span></div></div><div class="damage" id="p1-damage">0<small>%</small></div></div>
+          <div class="hud-center"><span id="timer">03:00</span><b>VS</b><span class="hud-mode" id="hud-mode">ENTRENAMIENTO</span></div>
+          <div class="hud-player right"><div class="damage" id="p2-damage">0<small>%</small></div><div><span class="player-slot" id="p2-slot">CPU</span><h3 id="p2-name">RORONOA ZORO</h3><div class="stocks green" id="p2-stocks"><i></i><i></i><i></i><span>3 VIDAS</span></div></div><div class="hud-avatar green"><img id="p2-avatar" src="/zoro.svg" alt=""></div></div>
+        </div>
+        <div class="controls-strip"><span class="controls-title"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M5 9h1m3 0h1m3 0h1m3 0h1M5 12h1m3 0h1m3 0h1m3 0h1M7 16h10"/></svg> CONTROLES</span><div><kbd>A</kbd><kbd>D</kbd><span>Mover</span></div><div><kbd>W</kbd><span>Saltar ×2</span></div><div><kbd>J</kbd><span>Ataque</span></div><div><kbd>K</kbd><span>Especial</span></div><div><kbd>L</kbd><span>Esquivar</span></div><button data-dialog="controls" aria-label="Ver todos los controles">?</button></div>
+        <div class="touch-controls" id="touch-controls" hidden><button data-key="left" aria-label="Izquierda">←</button><button data-key="right" aria-label="Derecha">→</button><button data-key="jump">Salto</button><button data-key="attack">J</button><button data-key="special">K</button><button data-key="dash">L</button></div>
+      </section>
+    </div>
+
+    <section class="crew-section">
+      <div class="crew-heading"><div><span class="eyebrow">EL PODER LO ELIGES TÚ</span><h2>Elige tu tripulación<span>.</span></h2></div><span class="crew-count"><b>02</b> LUCHADORES DISPONIBLES</span></div>
+      <div class="crew-grid">
+        <button class="crew-card selected luffy" data-character="luffy" aria-pressed="true">
+          <div class="crew-art"><span class="crew-big-number">01</span><img src="/luffy.svg" alt="Luffy en pixel art"><span class="character-rings"></span></div>
+          <div class="crew-copy"><span class="crew-role">EL FUTURO REY DE LOS PIRATAS</span><h3>MONKEY D. LUFFY</h3><p>Puños de goma. Una voluntad inquebrantable.</p><div class="ability-tags"><span>LUCHADOR</span><span>GOMU GOMU</span></div></div><span class="crew-check">✓</span>
+        </button>
+        <button class="crew-card zoro" data-character="zoro" aria-pressed="false">
+          <div class="crew-art"><span class="crew-big-number">02</span><img src="/zoro.svg" alt="Zoro en pixel art"><span class="character-rings"></span></div>
+          <div class="crew-copy"><span class="crew-role">EL CAZADOR DE PIRATAS</span><h3>RORONOA ZORO</h3><p>Tres espadas. Ni un paso atrás.</p><div class="ability-tags"><span>ESPADACHÍN</span><span>SANTORYU</span></div></div><span class="crew-check">↗</span>
+        </button>
+      </div>
+    </section>
+
+    <div class="bottom-note"><span class="note-star">✦</span><p>No se trata de ser el más fuerte. <b>Se trata de no rendirse.</b></p><span class="coordinates">EAST BLUE · 00° 00′ N</span></div>
+  </main>
+  <footer><span>GRAND LINE CLASH <span class="footer-dot">·</span> FAN-MADE, CON MUCHA VOLUNTAD.</span><div><span class="connection-dot" id="connection-dot"></span><span id="connection-status">GODOT 4 + PHP</span><span class="footer-divider">/</span><button data-dialog="project">ACERCA DEL PROTOTIPO ↗</button></div></footer>
+
+  <dialog id="controls-dialog"><button class="dialog-close" aria-label="Cerrar">×</button><p class="eyebrow">APRENDE A LUCHAR</p><h2>Fuera de la cubierta<span>.</span></h2><p>Golpea a tu rival para aumentar su daño. Cuanto mayor sea el porcentaje, más lejos saldrá despedido. ¡Lánzalo fuera del escenario tres veces para ganar!</p><div class="help-grid"><div><kbd>A</kbd> <kbd>D</kbd> o <kbd>←</kbd> <kbd>→</kbd><b>Moverse</b></div><div><kbd>W</kbd> o <kbd>Espacio</kbd><b>Salto y doble salto</b></div><div><kbd>J</kbd><b>Ataque básico</b></div><div><kbd>K</kbd><b>Especial · recarga de 2,5 s</b></div><div><kbd>L</kbd> o <kbd>Shift</kbd><b>Esquiva rápida</b></div><div><kbd>S</kbd> o <kbd>↓</kbd><b>Caída rápida / bajar plataforma</b></div></div><p class="dialog-note">Haz clic en la arena antes de usar el teclado. En móvil aparecen botones táctiles. A los 3 minutos gana quien tenga más vidas; en caso de igualdad, quien tenga menos daño.</p><button class="primary-button dialog-done">¡A LA CUBIERTA! ↗</button></dialog>
+  <dialog id="project-dialog"><button class="dialog-close" aria-label="Cerrar">×</button><p class="eyebrow">HECHO PARA EXPERIMENTAR</p><h2>Un pequeño gran combate<span>.</span></h2><p>Un prototipo jugable de platform fighter inspirado en One Piece. La arena, los personajes, las animaciones y los efectos se dibujan en <b>Godot 4.4 con GDScript</b>. Esta página es el lanzador del juego, no el motor gráfico.</p><div class="project-facts"><div><b>GODOT 4</b><span>Cliente nativo · exportación WebAssembly</span></div><div><b>PHP 8.4</b><span>Servidor autoritativo · WebSockets · 30 Hz</span></div><div><b>2 JUGADORES</b><span>Salas privadas, búsqueda de rival y CPU</span></div></div><p>El servidor calcula posiciones, colisiones, golpes, daño y vidas. Las salas son temporales y se cierran al desconectarse un jugador. No incluye cuentas, ranking, rollback ni reconexión de partidas.</p><p class="dialog-note">Proyecto de fans no oficial, sin fines comerciales. One Piece y sus personajes pertenecen a sus respectivos titulares. Pixel art provisional original, sin recursos extraídos de juegos oficiales.</p><a class="primary-button download-button" href="/download/source.zip" download>DESCARGAR GODOT + PHP <span>↓</span></a></dialog>
+  <dialog id="room-dialog"><button class="dialog-close" aria-label="Cerrar">×</button><p class="eyebrow">TU RIVAL ESTÁ A UN CÓDIGO</p><h2>Comparte la cubierta<span>.</span></h2><p>Envía este código a un amigo. Debe abrir esta misma página, elegir <b>Online</b> e introducirlo para unirse.</p><div class="share-code" id="share-code">-----</div><button class="primary-button" id="copy-room">COPIAR CÓDIGO <span>⧉</span></button><p class="dialog-note">La partida empieza automáticamente cuando entre el segundo jugador. Mantén esta página abierta.</p></dialog>
+  <script type="module" src="/app.js?v=explicit-player-slots"></script>
+</body>
+</html>

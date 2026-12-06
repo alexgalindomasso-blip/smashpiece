@@ -1,0 +1,23 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/personajes/zoro/personaje.gd" id="1"]
+[ext_resource type="Texture2D" path="res://scripts/personajes/zoro/sprite.png" id="2"]
+[ext_resource type="PackedScene" path="res://scripts/personajes/zoro/ataque.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scripts/personajes/zoro/salto.tscn" id="4"]
+
+[node name="Personaje" type="Node2D"]
+script = ExtResource("1")
+normal_reach = 50.0
+special_reach = 85.0
+
+[node name="Cuerpo" type="Sprite2D" parent="."]
+position = Vector2(0, -29)
+scale = Vector2(2, 2)
+texture = ExtResource("2")
+texture_filter = 0
+
+[node name="Ataque" parent="." instance=ExtResource("3")]
+visible = false
+
+[node name="Salto" parent="." instance=ExtResource("4")]
+visible = false

@@ -1,0 +1,136 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Smashpiece: PHP Server",
+      "type": "shell",
+      "command": "PORT=${PORT:-8080} php server/server.php",
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "PORT": "8080"
+        }
+      },
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "php",
+        "pattern": {
+          "regexp": "^()()(.*)$",
+          "file": 1,
+          "line": 2,
+          "message": 3
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": ".",
+          "endsPattern": "Grand Line Clash: PHP authoritative server"
+        }
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "focus": false
+      }
+    },
+    {
+      "label": "Smashpiece: Ensure web build",
+      "type": "shell",
+      "command": "if [ ! -f generated-artifacts/web/index.pck ]; then bash scripts/build.sh; fi",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "silent",
+        "panel": "shared"
+      }
+    },
+    {
+      "label": "Smashpiece: Godot Practice (bg)",
+      "type": "shell",
+      "command": "sleep 0.4 && godot --path godot -- --mode=practice --api=http://127.0.0.1:${PORT:-8080} --server=ws://127.0.0.1:${PORT:-8080}/ws",
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "PORT": "8080"
+        }
+      },
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "godot",
+        "pattern": {
+          "regexp": "^()()(.*)$",
+          "file": 1,
+          "line": 2,
+          "message": 3
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": ".",
+          "endsPattern": "."
+        }
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "focus": false
+      }
+    },
+    {
+      "label": "Smashpiece: Godot Practice",
+      "type": "shell",
+      "command": "godot --path godot -- --mode=practice --api=http://127.0.0.1:${PORT:-8080} --server=ws://127.0.0.1:${PORT:-8080}/ws",
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "PORT": "8080"
+        }
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      }
+    },
+    {
+      "label": "Smashpiece: Health check",
+      "type": "shell",
+      "command": "curl -sS \"http://127.0.0.1:${PORT:-8080}/healthz\"; echo",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      }
+    },
+    {
+      "label": "Smashpiece: Start (scripts/start.sh)",
+      "type": "shell",
+      "command": "bash scripts/start.sh",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "php",
+        "pattern": {
+          "regexp": "^()()(.*)$",
+          "file": 1,
+          "line": 2,
+          "message": 3
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": ".",
+          "endsPattern": "Grand Line Clash: PHP authoritative server"
+        }
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      }
+    }
+  ]
+}
